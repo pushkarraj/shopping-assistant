@@ -1,0 +1,8 @@
+[
+  {"id": "C001", "name": "Alex Chen", "email": "alex.chen@example.com", "tier": "Gold"},
+  {"id": "C002", "name": "Priya Sharma", "email": "priya.sharma@example.com", "tier": "Silver"},
+  {"id": "C003", "name": "Sam Lee", "email": "sam.lee@example.com", "tier": "Standard"},
+  {"id": "C004", "name": "Maria Garcia", "email": "maria.garcia@example.com", "tier": "Gold"},
+  {"id": "C005", "name": "Omar Haddad", "email": "omar.haddad@example.com", "tier": "Standard"},
+  {"id": "C006", "name": "Emma Wilson", "email": "emma.wilson@example.com", "tier": "Silver"}
+]

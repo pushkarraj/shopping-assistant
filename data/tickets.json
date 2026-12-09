@@ -1,0 +1,5 @@
+[
+  {"id": "TKT-1001", "customer_id": "C002", "type": "complaint", "status": "in_progress", "order_id": "ORD-1012", "reason": "Screen flicker: Orion S2 screen flickers at low brightness.", "created_at": "2026-12-03 10:12"},
+  {"id": "TKT-1002", "customer_id": "C004", "type": "refund", "status": "resolved", "order_id": "ORD-1018", "product_id": "P043", "amount": 229.0, "reason": "One pan arrived dented.", "created_at": "2026-11-29 16:40"},
+  {"id": "TKT-1003", "customer_id": "C001", "type": "complaint", "status": "open", "order_id": "ORD-1001", "reason": "Late delivery: CodeBook 14 tracking has not updated for 3 days.", "created_at": "2026-12-07 09:05"}
+]

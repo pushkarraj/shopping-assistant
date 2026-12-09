@@ -1,0 +1,17 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+logs/
+.env.*
+!.env.example
+*.pem
+*.key
+.DS_Store
+# local agent/editor tooling, not part of the project
+.agents/
+.claude/
+.streamlit/secrets.toml
+# demo materials (kept local)
+docs/
+PLAN.md
