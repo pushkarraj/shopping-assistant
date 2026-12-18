@@ -11,7 +11,9 @@ logs/
 # local agent/editor tooling, not part of the project
 .agents/
 .claude/
-.streamlit/secrets.toml
-# demo materials (kept local)
+**/.streamlit/secrets.toml
+# demo materials and agent notes (kept local), in every project folder
+# (patterns without a slash match at any depth)
 docs/
 PLAN.md
+CLAUDE.md

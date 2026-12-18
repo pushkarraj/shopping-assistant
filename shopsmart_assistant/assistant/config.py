@@ -24,6 +24,9 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 from assistant.enums import LLMProvider, LogLevel
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
+# Keys can live in ONE shared .env in the workspace folder above all demo projects;
+# an optional .env inside this project overrides it. Later files win in pydantic-settings.
+ENV_FILES = (PROJECT_ROOT.parent / ".env", PROJECT_ROOT / ".env")
 log = logging.getLogger(__name__)
 
 
@@ -38,7 +41,8 @@ class Settings(BaseSettings):
 
     # env_ignore_empty: a line like `ANTHROPIC_DEFAULT_SONNET_MODEL=` counts as "not set", so the
     # default is used (or the key check below fails clearly) instead of passing "" to the LLM.
-    model_config = SettingsConfigDict(env_file=".env", extra="ignore", env_ignore_empty=True)
+    # Absolute paths, so the app works whatever folder it's started from.
+    model_config = SettingsConfigDict(env_file=ENV_FILES, extra="ignore", env_ignore_empty=True)
 
     # --- Provider and model settings ---
     llm_provider: LLMProvider = LLMProvider.CLAUDE
@@ -85,7 +89,8 @@ def get_settings() -> Settings:
     LANGSMITH_API_KEY / LANGSMITH_PROJECT from os.environ. This one line is the
     whole LangSmith integration: every graph run is then traced automatically.
     """
-    load_dotenv()
+    for env_file in reversed(ENV_FILES):  # project first: load_dotenv never overwrites a set variable
+        load_dotenv(env_file)
     settings = Settings()
     setup_logging(settings)
     return settings
