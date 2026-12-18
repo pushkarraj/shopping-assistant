@@ -17,3 +17,7 @@ logs/
 docs/
 PLAN.md
 CLAUDE.md
+# source documents and generated chunk text (copyrighted / work content)
+**/data/manuals/
+**/data/chunks/
+**/data/manifest.json

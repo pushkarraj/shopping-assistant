@@ -1,0 +1,55 @@
+[
+  {
+    "id": "trane_rtu",
+    "title": "Trane Precedent™ Packaged Rooftop Air Conditioner, 5–10 Tons, 50 Hz (Installation, Operation & Maintenance)",
+    "short_title": "Trane Precedent rooftop AC",
+    "doc_no": "RT-SVX37C-EN",
+    "revision": "C",
+    "published": "2020-03",
+    "next_review": null,
+    "file": "trane_user_manual.pdf",
+    "profile": "trane_iom",
+    "unit_label": "Unit model",
+    "units": [
+      {"id": "TSC060ED", "label": "TSC060ED · 5 ton", "filters": {"tonnage": "5"}},
+      {"id": "TSC072ED", "label": "TSC072ED · 6 ton", "filters": {"tonnage": "6-10"}},
+      {"id": "TSC090ED", "label": "TSC090ED · 7½ ton", "filters": {"tonnage": "6-10"}},
+      {"id": "TSC102ED", "label": "TSC102ED · 8½ ton", "filters": {"tonnage": "6-10"}},
+      {"id": "TSC120ED", "label": "TSC120ED · 10 ton", "filters": {"tonnage": "6-10"}}
+    ],
+    "check_rules": {
+      "voltage_imbalance": {"limits": {"max_pct": 2.0}, "pages": [28], "source": "Pre-Start › Voltage Imbalance"}
+    }
+  },
+  {
+    "id": "sop_hvac_001",
+    "title": "SOP-HVAC-001: Chiller Plant & Air Handling Unit Preventive Maintenance (Northgate Commercial Complex)",
+    "short_title": "SOP-HVAC-001 chiller & AHU PM",
+    "doc_no": "SOP-HVAC-001",
+    "revision": "05",
+    "published": "2024-01-15",
+    "next_review": "2025-01-15",
+    "file": "sop_hvac_001_chiller_ahu_pm.pdf",
+    "profile": "sop",
+    "unit_label": "Asset",
+    "units": [
+      {"id": "CH-01", "label": "CH-01 · Carrier 19XR chiller", "filters": {"asset_ids": "CH-01"}},
+      {"id": "CH-02", "label": "CH-02 · Carrier 19XR chiller", "filters": {"asset_ids": "CH-02"}},
+      {"id": "AHU-01", "label": "AHU-01 · Zone A North", "filters": {"asset_ids": "AHU-01"}},
+      {"id": "AHU-02", "label": "AHU-02 · Zone A South", "filters": {"asset_ids": "AHU-02"}},
+      {"id": "AHU-03", "label": "AHU-03 · Zone B North", "filters": {"asset_ids": "AHU-03"}},
+      {"id": "AHU-04", "label": "AHU-04 · Zone B South", "filters": {"asset_ids": "AHU-04"}},
+      {"id": "AHU-05", "label": "AHU-05 · Parking & Common", "filters": {"asset_ids": "AHU-05"}},
+      {"id": "AHU-06", "label": "AHU-06 · Conference Wing", "filters": {"asset_ids": "AHU-06"}},
+      {"id": "AHU-07", "label": "AHU-07 · Lobby", "filters": {"asset_ids": "AHU-07"}},
+      {"id": "AHU-08", "label": "AHU-08 · Data Room", "filters": {"asset_ids": "AHU-08"}},
+      {"id": "CT-01", "label": "CT-01 · Cooling tower", "filters": {"asset_ids": "CT-01"}}
+    ],
+    "check_rules": {
+      "refrigerant_leak_rate": {"limits": {"pass_max_pct": 10.0, "repair_above_pct": 30.0, "repair_days": 30}, "pages": [5, 6], "source": "PM Task 5 › Annual performance verification"},
+      "bearing_temperature_rise": {"limits": {"max_c": 15.0}, "pages": [5], "source": "PM Task 4 › Pass criteria"},
+      "sheave_alignment": {"limits": {"max_mm_per_100mm": 1.0}, "pages": [5], "source": "PM Task 4 › Pass criteria"},
+      "static_pressure_drift": {"limits": {"max_pct": 15.0}, "pages": [3], "source": "PM Task 2 › Pass criteria"}
+    }
+  }
+]
